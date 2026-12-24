@@ -44,7 +44,7 @@
 		"#lib/*": "./src/lib/*"
 	},
 	"dependencies": {
-		"@google/genai": "2.32.0",
+		"@google/genai": "3.12.0",
 		"@libsql/client": "0.18.0",
 		"@lucide/svelte": "1.78.0",
 		"@upstash/redis": "1.41.0",
