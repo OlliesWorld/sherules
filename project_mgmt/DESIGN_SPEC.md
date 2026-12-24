@@ -94,7 +94,7 @@ Light: sport color mixed into white, 7% at rest, 11% on hover (pale mint for vol
 | Empty | "Try asking" + example question chips |
 | Loading | Sport ball nudging + "Checking the rulebook…" + three pulsing accent lines |
 | Answer | "You asked" + question; answer paragraphs; "From the rulebook · N rules"; rule cards |
-| Not found | Muted card: "I can't find that in the rulebook." + tips + example chips |
+| Not found | Muted card: "I couldn't find a clear answer." + up to 3 closest rules (title, rule number, page link; no rule text). Example chips when no rule shares a word with the question |
 | Error | Destructive-border card: "Something went wrong on our end." + Try again (question kept) |
 | Limit reached | Muted card: "That's your 5 questions for today. Come back tomorrow for more."; input disabled |
 | Site at capacity | Muted card: "We've answered all the questions we can for today." (site-wide daily cap) |

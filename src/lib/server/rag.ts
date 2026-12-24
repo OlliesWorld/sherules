@@ -1,12 +1,13 @@
 import type { Client } from '@libsql/client';
 import type { GoogleGenAI } from '@google/genai';
 import { getSource } from '../ingest/sources.ts';
+import { closestRules } from './closest.ts';
 import { generateAnswer, NOT_FOUND_ANSWER, type GeneratedAnswer } from './answer.ts';
 import type { Embedder } from './embed.ts';
 import { expandWithGlossary, findGlossaryEntries } from './glossary.ts';
 import { rewriteQuery } from './rewrite.ts';
 import type { Citation, RulebookAnswer } from '../types.ts';
-import { mergeResults, searchChunks, type RetrievedChunk } from './search.ts';
+import { mergeResults, searchChunks, TOP_K } from './search.ts';
 
 /** The clients the RAG flow needs. Passed in so the app and the evals can each build their own. */
 export interface RagDeps {
@@ -27,20 +28,23 @@ export async function askRulebook(
 	{ question, sport, league }: { question: string; sport: string; league: string }
 ): Promise<RulebookAnswer> {
 	const glossary = findGlossaryEntries(question, sport, league);
+	// The rules a glossary note is about always reach the answer model. Searching with their
+	// words usually finds them, but a note without its rule can only end in "can't find".
+	const pinnedRefs = glossary.flatMap((entry) => entry.refs);
 
 	// The original search doesn't wait for the rewrite, so the rewrite only adds its own
 	// model call plus one embedding to the total time.
 	const searchRewrite = async () => {
 		const rewrite = await rewriteQuery(deps.genai, { question, sport, league, glossary });
 		const query = expandWithGlossary(rewrite ?? question, glossary);
-		const chunks = query === question ? [] : await searchChunks(deps.db, deps.embedder, query, sport, league);
+		const chunks = query === question ? [] : await searchChunks(deps.db, deps.embedder, query, sport, league, TOP_K, pinnedRefs);
 		return { rewrite, chunks };
 	};
 	const [asAsked, rewritten] = await Promise.all([
 		searchChunks(deps.db, deps.embedder, question, sport, league),
 		searchRewrite()
 	]);
-	const chunks = mergeResults([asAsked, rewritten.chunks]);
+	const chunks = mergeResults([asAsked, rewritten.chunks], TOP_K, pinnedRefs);
 	const retrieval = { rewrittenQuery: rewritten.rewrite, glossaryTerms: glossary.flatMap((entry) => entry.rulebookTerms) };
 
 	const excerpts = chunks.map((chunk) => {
@@ -70,5 +74,13 @@ export async function askRulebook(
 		return { ruleRef: ref, sourceName: excerpt.sourceName, url: excerpt.url, page: excerpt.page, excerpt: excerpt.text };
 	});
 
-	return { found: generated.found, answer: generated.answer, citations, excerpts, notes: generated.notes, retrieval };
+	return {
+		found: generated.found,
+		answer: generated.answer,
+		citations,
+		...(generated.found ? {} : { closest: closestRules(question, excerpts) }),
+		excerpts,
+		notes: generated.notes,
+		retrieval
+	};
 }

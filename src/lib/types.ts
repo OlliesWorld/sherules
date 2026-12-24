@@ -14,10 +14,20 @@ export interface Citation {
 	excerpt: string;
 }
 
+/** A rule to suggest when the question wasn't answered: where it is, without its text. */
+export interface ClosestRule {
+	ruleRef: string;
+	title: string;
+	url: string;
+	page: number;
+}
+
 export interface RulebookAnswer {
 	found: boolean;
 	answer: string;
 	citations: Citation[];
+	/** Only when `found` is false: the nearest rules that share a word with the question. */
+	closest?: ClosestRule[];
 	/** Every chunk sent to the model, cited or not, for checking retrieval. */
 	excerpts: (RetrievedChunk & { sourceName: string; url: string })[];
 	/** For tracing a "not found" (see GeneratedAnswer). Absent when nothing was retrieved. */

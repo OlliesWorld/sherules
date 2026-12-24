@@ -93,14 +93,36 @@
 			</Button>
 		</div>
 	{:else if outcome?.result && !outcome.result.found}
+		{@const closest = outcome.result.closest ?? []}
+		{@const showExamples = closest.length === 0 && !outOfAsks && examples.length > 0}
 		{@render answeredFrom?.()}
 		<div class="rounded-xl bg-muted p-6">
-			<p class="text-lg font-bold">I can't find that in the rulebook.</p>
-			<p class="mt-2 text-muted-foreground">
-				Try fewer words, or name the moment you saw, like "ball hits the net on a serve." Here are some
-				that work:
+			<p class="text-lg font-bold">I couldn't find a clear answer.</p>
+			<p class="mt-1 text-muted-foreground">
+				{closest.length > 0
+					? 'These rules look closest:'
+					: `Try asking it another way${showExamples ? ', or pick one of these:' : '.'}`}
 			</p>
-			{#if !outOfAsks}
+			{#if closest.length > 0}
+				<ul class="mt-4 space-y-2">
+					{#each closest as rule (rule.ruleRef)}
+						<li>
+							<a
+								href={rule.url}
+								target="_blank"
+								rel="noopener"
+								class="motion-choice flex items-center justify-between gap-3 rounded-lg border bg-card px-4 py-3 hover:border-sport"
+							>
+								<span class="min-w-0">
+									<span class="block font-bold">{rule.title}</span>
+									<span class="block font-mono text-sm text-sport">{rule.ruleRef}</span>
+								</span>
+								<span class="shrink-0 text-sm font-bold text-sport">Page {rule.page}</span>
+							</a>
+						</li>
+					{/each}
+				</ul>
+			{:else if showExamples}
 				<div class="mt-4">{@render exampleChips()}</div>
 			{/if}
 		</div>
