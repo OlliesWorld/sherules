@@ -10,7 +10,7 @@
 	class="relative -mb-[env(safe-area-inset-bottom)] w-full border-t bg-muted pb-[env(safe-area-inset-bottom)]"
 >
 	<div
-		class="flex flex-col gap-1 py-5 pr-20 pl-5 text-xs leading-relaxed text-muted-foreground sm:pr-24 sm:pl-8 md:flex-row md:justify-between"
+		class="flex flex-col gap-1 py-5 px-5 text-xs leading-relaxed text-muted-foreground sm:pr-24 sm:pl-8 md:flex-row md:justify-between"
 	>
 		<!-- Kept short: the full disclaimer is under every answer (AnswerPanel). -->
 		<p>AI answers can be wrong. Not affiliated with any league.</p>
