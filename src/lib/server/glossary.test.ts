@@ -38,6 +38,27 @@ describe('findGlossaryEntries', () => {
 		assert.deepEqual(matches('When are the TV timeouts?', 'volleyball', 'ncaa'), []);
 	});
 
+	it('points NCAA "timeouts per quarter" questions at the per-game rule', () => {
+		const perGame = 'for each team per regulation game';
+		for (const question of [
+			'how many timeouts per quater',
+			'How many timeouts per quarter?',
+			'how many timeouts does a team have each quarter',
+			'How many time-outs do you get in a half?'
+		]) {
+			assert.ok(matches(question, 'basketball', 'ncaa').includes(perGame), question);
+			assert.ok(!matches(question, 'basketball', 'wnba').includes(perGame), question);
+		}
+		for (const question of [
+			'How many media timeouts are there per quarter?',
+			'Can a team call a timeout in the fourth quarter?',
+			'How many timeouts does each team get per game?',
+			'How long is a quarter?'
+		]) {
+			assert.ok(!matches(question, 'basketball', 'ncaa').includes(perGame), question);
+		}
+	});
+
 	it('covers every hockey league', () => {
 		for (const league of ['ncaa', 'pwhl', 'usa-hockey']) {
 			assert.ok(matches('Does a power play end on a goal?', 'hockey', league).includes('short-handed'), league);
