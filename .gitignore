@@ -18,6 +18,12 @@ Thumbs.db
 !.env.example
 !.env.test
 
+# Android signing keys and their passwords. This repo is public: never commit these.
+*.jks
+*.keystore
+keystore.properties
+key.properties
+
 # Vite
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
