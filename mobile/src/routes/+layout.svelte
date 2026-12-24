@@ -15,8 +15,10 @@
 	import { Capacitor } from '@capacitor/core';
 	import { SplashScreen } from '@capacitor/splash-screen';
 	import { onMount } from 'svelte';
+	import BackToTop from '#lib/components/BackToTop.svelte';
 	import Breadcrumbs, { type Crumb } from '#lib/components/Breadcrumbs.svelte';
 	import HeroDecor from '#lib/components/HeroDecor.svelte';
+	import SiteFooter from '#lib/components/SiteFooter.svelte';
 	import SportIcon from '#lib/components/SportIcon.svelte';
 	import ThemeToggle from '#lib/components/ThemeToggle.svelte';
 	import WhistleMark from '#lib/components/WhistleMark.svelte';
@@ -83,7 +85,7 @@
 <!-- The first-paint theme is set by static/theme-init.js (see app.html). -->
 <ModeWatcher disableHeadScriptInjection />
 
-<div data-sport={sport} class="relative min-h-screen bg-background text-foreground">
+<div data-sport={sport} class="relative flex min-h-[calc(100dvh-env(safe-area-inset-top)-env(safe-area-inset-bottom))] flex-col bg-background text-foreground">
 	<div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 h-120 overflow-hidden">
 		<div class="hero-glow absolute inset-0"></div>
 		<div class="relative mx-auto h-full max-w-3xl">
@@ -91,7 +93,7 @@
 		</div>
 	</div>
 
-	<header class="relative mx-auto flex max-w-3xl items-center justify-between px-5 py-5">
+	<header class="relative mx-auto flex w-full max-w-3xl items-center justify-between px-5 py-5">
 		<a href="/" class="group flex items-center gap-[0.35em] font-display text-2xl font-black tracking-tight sm:text-3xl">
 			{#if pageSport}
 				<SportIcon
@@ -108,7 +110,7 @@
 		<ThemeToggle />
 	</header>
 
-	<main class="page-enter relative mx-auto max-w-3xl px-5 pb-16">
+	<main class="page-enter relative mx-auto w-full max-w-3xl flex-1 px-5 pb-16">
 		{#if crumbs.length > 0}
 			<div class="mt-2 mb-8">
 				<Breadcrumbs items={crumbs} />
@@ -119,4 +121,7 @@
 			{@render children()}
 		{/key}
 	</main>
+
+	<SiteFooter />
+	<BackToTop />
 </div>
