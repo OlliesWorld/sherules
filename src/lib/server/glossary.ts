@@ -54,6 +54,24 @@ export const GLOSSARY: GlossaryEntry[] = [
 		refs: ['Rule 5-13.2', 'Rule 5-14.10']
 	},
 	{
+		// Not a different word but a different unit: "how many timeouts per quarter" got "can't find",
+		// because this rulebook only counts them per game. "Quater" is a common typo. Questions about
+		// media timeouts are left to the entry above: those do come once a quarter.
+		sport: 'basketball',
+		league: 'ncaa',
+		asked: [
+			new RegExp(
+				String.raw`^(?!.*\b(mandatory|media|tv|television)\b).*\b${TIMEOUT}\b.*\b(per|each|every|an?|one)\s+(quar?ter|qtr|half)\b`,
+				'i'
+			)
+		],
+		rulebookTerms: ['three 30-second timeouts', 'for each team per regulation game', 'the timeout format shall be'],
+		note:
+			'NCAA women\'s basketball counts team timeouts per game, not per quarter or half. Each team gets a set number ' +
+			'for the whole game, and that number depends on whether the game has electronic-media (TV) timeouts.',
+		refs: ['Rule 5-14.9', 'Rule 5-14.10']
+	},
+	{
 		sport: 'basketball',
 		league: 'wnba',
 		asked: [new RegExp(String.raw`\b(media|tv|television|electronic[\s-]media)\s+${TIMEOUT}\b`, 'i')],
