@@ -44,7 +44,9 @@
 | Scraping / reads | Home and sport pages cached at Vercel's edge for 10 minutes | `catalog.ts` (`CATALOG_CACHE_HEADERS`) |
 | Errors | Users see generic messages; details only in server logs | league `+page.server.ts` |
 | Input size | Questions limited to 500 characters (client and server); a picked league must be one of the sport's leagues | sport and league pages, `ask.ts` |
-| Dependencies | `npm audit --omit=dev`: 0 vulnerabilities; Dependabot weekly updates | `.github/dependabot.yml` |
+| Dependencies | `npm audit --omit=dev`: 0 vulnerabilities, checked on every pull request; Dependabot weekly updates | `.github/dependabot.yml`, `.github/workflows/ci.yml` |
+| Automated checks | Tests, type checks and the mobile build run on every pull request | `.github/workflows/ci.yml` |
+| Android signing keys | `*.jks`, `*.keystore` and their password files gitignored across the repo | `.gitignore` |
 | Dev-only page | `/dev/colors` returns 404 in production | `routes/dev/colors` |
 | Voice agent search | `/api/rules/search` requires `x-sherules-key` (constant-time check); retrieval only; no caching | `agent-search.ts` |
 | Voice tokens | LiveKit secret stays on the server; each token is for one new random room, valid 10 minutes, with the agent dispatched by name; CSP allows connections only to `*.livekit.cloud` | `voice.ts`, `vite.config.ts` |
