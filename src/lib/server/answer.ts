@@ -65,7 +65,9 @@ export async function generateAnswer(
 				'The question may use a term this rulebook names differently or does not have. That alone is not a ' +
 				'reason to answer "not found". If the excerpts contain the rule the notes say this rulebook uses, or the ' +
 				'closest one, set "found" to true: first say briefly that this rulebook has no rule by the asked name ' +
-				'(or what it calls it instead), then answer from that rule and cite it.\n\n---\n\n'
+				'(or what it calls it instead), then answer from that rule and cite it. Do the same when the question ' +
+				'counts something in a unit this rulebook does not use (for example per quarter when the rule is per ' +
+				'game): set "found" to true, say how the rulebook counts it, and give that number with its rule.\n\n---\n\n'
 			: '';
 
 	// Temperature and other sampling settings are left at the model's defaults.
